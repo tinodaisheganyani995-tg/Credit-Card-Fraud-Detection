@@ -147,7 +147,7 @@ python app.py
 Open your browser:
 
 ```text
-http://127.0.0.1:5000
+https://credit-card-fraud-detection-2-nn3g.onrender.com/
 ```
 
 ## Deployment

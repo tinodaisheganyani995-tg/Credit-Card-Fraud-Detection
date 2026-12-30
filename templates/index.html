@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FraudGuard AI | Fraud Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="brand-icon">🛡</div>
+        <span>FraudGuard <strong>AI</strong></span>
+    </div>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        Model Active
+    </div>
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+        <span class="tag">MACHINE LEARNING POWERED</span>
+
+        <h1>Credit Card Fraud<br>
+            <span>Detection System</span>
+        </h1>
+
+        <p>
+            Analyse financial transactions using machine learning
+            and identify potentially fraudulent activity.
+        </p>
+    </section>
+
+
+    <section class="dashboard">
+
+        <div class="form-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Transaction Analysis</h2>
+                    <p>Enter the transaction information below.</p>
+                </div>
+
+                <div class="form-icon">↗</div>
+            </div>
+
+
+            <form method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Transaction Amount</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-symbol">$</span>
+
+                            <input type="number"
+                                   name="amount"
+                                   placeholder="Enter amount"
+                                   min="0.01"
+                                   step="0.01"
+                                   required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Transaction Hour</label>
+
+                        <input type="number"
+                               name="hour"
+                               placeholder="0 - 23"
+                               min="0"
+                               max="23"
+                               required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Transaction Category</label>
+
+                        <select name="category" required>
+                            <option value="">Select category</option>
+
+                            {% for category in categories %}
+                            <option value="{{ category }}">
+                                {{ category.replace('_', ' ').title() }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Gender</label>
+
+                        <select name="gender" required>
+                            <option value="">Select gender</option>
+                            <option value="F">Female</option>
+                            <option value="M">Male</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group full-width">
+                        <label>Transaction Distance (KM)</label>
+
+                        <input type="number"
+                               name="distance"
+                               placeholder="Enter transaction distance"
+                               min="0"
+                               step="0.01"
+                               required>
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="submit-btn">
+                    Analyse Transaction
+                    <span>→</span>
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <div class="result-card">
+
+            <div class="result-heading">
+                <span class="result-icon">✦</span>
+                <h2>Analysis Result</h2>
+            </div>
+
+            {% if prediction %}
+
+                {% if "Fraudulent" in prediction %}
+
+                    <div class="prediction fraud">
+                        <span>⚠</span>
+                        <h3>{{ prediction }}</h3>
+                        <p>Potential suspicious activity detected.</p>
+                    </div>
+
+                {% else %}
+
+                    <div class="prediction safe">
+                        <span>✓</span>
+                        <h3>{{ prediction }}</h3>
+                        <p>No fraud detected by the model.</p>
+                    </div>
+
+                {% endif %}
+
+                <div class="risk-section">
+                    <div class="risk-label">
+                        <span>Fraud Risk Score</span>
+                        <strong>{{ risk_score }}%</strong>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill"
+                             data-risk-score="{{ risk_score }}">
+                        </div>
+                    </div>
+
+                    <script>
+                        const progressFill = document.querySelector('.progress-fill');
+                        if (progressFill) {
+                            progressFill.style.width = progressFill.dataset.riskScore + '%';
+                        }
+                    </script>
+
+                    <p>
+                        Model-estimated fraud class score.
+                    </p>
+                </div>
+
+            {% elif error %}
+
+                <div class="prediction fraud">
+                    <h3>Input Error</h3>
+                    <p>{{ error }}</p>
+                </div>
+
+            {% else %}
+
+                <div class="empty-result">
+                    <div class="empty-icon">⌁</div>
+
+                    <h3>Awaiting Transaction</h3>
+
+                    <p>
+                        Enter transaction details and click
+                        Analyse Transaction to receive a prediction.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <section class="info-section">
+
+        <div class="info-card">
+            <span>01</span>
+            <h3>Data Processing</h3>
+            <p>Transaction details are prepared using the trained preprocessing pipeline.</p>
+        </div>
+
+        <div class="info-card">
+            <span>02</span>
+            <h3>AI Analysis</h3>
+            <p>Random Forest analyses the transaction features.</p>
+        </div>
+
+        <div class="info-card">
+            <span>03</span>
+            <h3>Risk Assessment</h3>
+            <p>The system returns a fraud classification and model score.</p>
+        </div>
+
+    </section>
+
+
+    <footer>
+        <p>FraudGuard AI | Credit Card Fraud Detection Project</p>
+        <p>Machine Learning Internship Project</p>
+    </footer>
+
+</main>
+
+</body>
+</html>
